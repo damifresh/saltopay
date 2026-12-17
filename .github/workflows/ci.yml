@@ -28,19 +28,27 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: privacy-pools-v2-monorepo/pnpm-lock.yaml
 
-      # pnpm v9 defaults to frozen-lockfile in CI. The vendored lockfile has
-      # a config drift (overrides mismatch), so we opt out explicitly.
+      # The contracts package uses forge (Foundry) to compile Solidity.
+      # evm-sdk depends on contracts via workspace:*, so turbo includes it.
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      # --no-frozen-lockfile: pnpm v9 defaults to frozen in CI; the vendored
+      # lockfile has an overrides mismatch.
+      # --ignore-scripts: avoids pnpm trying to git-fetch the safe-smart-account
+      # git dep (pinned to a raw SHA that --depth 1 cannot resolve). The TS
+      # packages don't import anything from that package; only forge test
+      # would need it, and we don't run forge tests in CI.
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --no-frozen-lockfile --ignore-scripts
 
-      # The contracts package uses forge (Foundry) for its build, which is
-      # not needed for the TypeScript SDK build. Exclude it from build/
-      # typecheck/lint so CI doesn't require the foundry toolchain.
-      - name: Build (TS packages)
-        run: pnpm run build --filter '!@privacy-pools-v2/contracts'
+      - name: Build
+        run: pnpm run build
 
-      - name: Typecheck (TS packages)
-        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts'
+      - name: Typecheck
+        run: pnpm run typecheck
 
-      - name: Lint (TS packages)
-        run: pnpm run lint --filter '!@privacy-pools-v2/contracts'
+      - name: Lint
+        run: pnpm run lint
