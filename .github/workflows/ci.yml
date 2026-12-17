@@ -28,19 +28,16 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: privacy-pools-v2-monorepo/pnpm-lock.yaml
 
-      # The contracts package has a git dependency on safe-smart-account pinned
-      # to a raw commit SHA, which pnpm's --depth 1 fetcher cannot resolve.
-      # The TS packages (core-sdk, evm-sdk, swaps, relayer) don't depend on
-      # the compiled contracts output for their build/typecheck/lint, so we
-      # exclude contracts from the install.
-      - name: Install dependencies (excluding contracts)
-        run: pnpm install --no-frozen-lockfile --filter '!@privacy-pools-v2/contracts'
+      # pnpm v9 defaults to frozen-lockfile in CI. The vendored lockfile has
+      # a config drift (overrides mismatch), so we opt out explicitly.
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build
-        run: pnpm run build --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run build
 
       - name: Typecheck
-        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run typecheck
 
       - name: Lint
-        run: pnpm run lint --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run lint
