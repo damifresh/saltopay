@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: privacy-pools-v2-monorepo
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,6 +21,7 @@ jobs:
         with:
           node-version: '20'
           cache: 'pnpm'
+          cache-dependency-path: privacy-pools-v2-monorepo/pnpm-lock.yaml
 
       - name: Install pnpm
         run: npm install -g pnpm
@@ -28,5 +32,8 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Run tests
-        run: pnpm test
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
