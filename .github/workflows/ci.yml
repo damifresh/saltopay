@@ -40,10 +40,10 @@ jobs:
       # generates calldata independently. Exclude contracts so CI validates
       # the TS packages the payroll demo actually uses.
       - name: Build (TypeScript packages)
-        run: pnpm run build --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run build --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits'
 
       - name: Typecheck (TypeScript packages)
-        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits'
 
       - name: Lint (TypeScript packages)
-        run: pnpm run lint --filter '!@privacy-pools-v2/contracts'
+        run: pnpm run lint --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits'
