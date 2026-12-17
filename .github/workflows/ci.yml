@@ -33,15 +33,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
-      # The contracts package requires:
-      #   - forge-std (git: dep removed for CI)
-      #   - @safe-global/safe-contracts (git: dep removed for CI)
-      #   - circuit verifier .sol files for transact 1x3–5x5 (gitignored)
-      # These are only needed for Solidity compilation and forge tests.
-      # The TypeScript SDKs (evm-sdk, core-sdk, swaps, etc.) don't import
-      # compiled contract artifacts — they generate calldata independently.
-      # Exclude contracts from build/typecheck/lint so CI validates the
-      # TypeScript packages that the payroll demo actually uses.
+      # The contracts package requires forge-std, safe-contracts (git: deps
+      # unresolvable in CI) and circuit verifier files for transact 1x3–5x5
+      # (gitignored to keep the repo under GitHub's 100 MB/file cap). The
+      # TypeScript SDKs don't import compiled Solidity artifacts — evm-sdk
+      # generates calldata independently. Exclude contracts so CI validates
+      # the TS packages the payroll demo actually uses.
       - name: Build (TypeScript packages)
         run: pnpm run build --filter '!@privacy-pools-v2/contracts'
 
