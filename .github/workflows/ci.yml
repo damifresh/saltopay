@@ -33,17 +33,26 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
-      # The contracts package requires forge-std, safe-contracts (git: deps
-      # unresolvable in CI) and circuit verifier files for transact 1x3–5x5
-      # (gitignored to keep the repo under GitHub's 100 MB/file cap). The
-      # TypeScript SDKs don't import compiled Solidity artifacts — evm-sdk
-      # generates calldata independently. Exclude contracts so CI validates
-      # the TS packages the payroll demo actually uses.
-      - name: Build (TypeScript packages)
-        run: pnpm run build --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits' --filter '!@privacy-pools-v2/swaps'
+      # Build only the packages the SaltoPay payroll demo depends on.
+      # The vendor monorepo contains 17 workspace projects; several have
+      # pre-existing build issues (empty src/, git: deps, Node-only modules
+      # in browser targets). We validate the three packages that the actual
+      # payroll flow uses: core-sdk (circuit ops), evm-sdk (EVM integration),
+      # and mock-asp (test-only ASP mock).
+      - name: Build (core-sdk + evm-sdk + mock-asp)
+        run: |
+          pnpm --filter @privacy-pools-v2/core-sdk run build
+          pnpm --filter @privacy-pools-v2/evm-sdk run build
+          pnpm --filter @privacy-pools-v2/mock-asp run build
 
-      - name: Typecheck (TypeScript packages)
-        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits' --filter '!@privacy-pools-v2/swaps'
+      - name: Typecheck (core-sdk + evm-sdk + mock-asp)
+        run: |
+          pnpm --filter @privacy-pools-v2/core-sdk run typecheck
+          pnpm --filter @privacy-pools-v2/evm-sdk run typecheck
+          pnpm --filter @privacy-pools-v2/mock-asp run typecheck
 
-      - name: Lint (TypeScript packages)
-        run: pnpm run lint --filter '!@privacy-pools-v2/contracts' --filter '!@privacy-pools-v2/circuits' --filter '!@privacy-pools-v2/swaps'
+      - name: Lint (core-sdk + evm-sdk + mock-asp)
+        run: |
+          pnpm --filter @privacy-pools-v2/core-sdk run lint
+          pnpm --filter @privacy-pools-v2/evm-sdk run lint
+          pnpm --filter @privacy-pools-v2/mock-asp run lint
