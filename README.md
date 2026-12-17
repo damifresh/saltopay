@@ -18,7 +18,7 @@ Entry for the [BNB Chain Privacy Hackathon — Privacy Pools v2 track](https://w
 | **Proofs** | 3× Groth16 (deposit, transact_1x2, withdraw) — all real, all mined |
 | **Roles** | EMPLOYER (deposits + transfers), EMPLOYEE (discovers + withdraws), AUDITOR (public-data-only) |
 | **Real value at stake** | $0 (mock 18-dec "USDT" on local anvil) |
-| **Reproduce** | `pnpm install && pnpm run run-local && PRIVATE_KEY=<deployer> pnpm tsx e2e/payroll.ts` |
+| **Reproduce** | `pnpm install && pnpm run run-local && PRIVATE_KEY=<deployer> pnpm exec tsx e2e/payroll.ts` |
 
 ---
 
@@ -85,7 +85,7 @@ Verifiers: 25 deployed as standalone `PrivacyPoolEvmVerifier` contracts + 4 inte
 
 ## Evidence (the real run)
 
-Hash-chained SHA-256 chain: `recordings/evidence.jsonl`
+Hash-chained SHA-256 chain: `recordings/evidence-green.jsonl`
 
 ```
 [0] init              aspRoot=3594…3057  employer=0xEf75…  employee=0x66a6…
@@ -97,39 +97,56 @@ Hash-chained SHA-256 chain: `recordings/evidence.jsonl`
 [6] audit             3 Groth16 proofs · publicDataOnly=true · rootAdvanced=true
 ```
 
-The chain is **replay-checkable**: each line's `hash` = `sha256(prev + canonical(body))`. A tool that recomputes this chain over the file proves no line was tampered with after the fact.
+The canonical log of that exact run is `recordings/payroll-run-green.log` (full stdout). The chain is **replay-checkable**: each line's `hash` = `sha256(prevHash + canonicalized body)`. Anyone with Node can re-verify the file against chain genesis (64 zeros) in seconds.
 
 ---
 
 ## Quick start (≈ 5 min)
 
 ### Prereqs
-- Node 20+ (22 recommended)
+- Node 20+ (22 or 26 tested)
 - pnpm 9+
-- foundry (`anvil`, `cast`) — or let `run-local.ts` download it
-- (optional) Fly.io account — for the hosted demo
+- foundry (`anvil`) — `brew install foundry` or the [official installer](https://getfoundry.sh)
 
-### Run it
+### Run it (exactly how the evidence in `recordings/` was produced)
+
 ```bash
+git clone https://github.com/damifresh/saltopay.git
 cd saltopay
-pnpm install --frozen-lockfile
-pnpm --filter @privacy-pools-v2/evm-sdk build   # once, per SDK change
-./scripts/run-local.ts                          # brings up anvil + deploys + writes ~/.e2e/salto/1/deployment.json
-PRIVATE_KEY=0x<the anvil deployer key> \
-  SALTO_PORT=8545 \
-  pnpm --filter @privacy-pools-v2/evm-sdk exec tsx e2e/payroll.ts
+pnpm --dir privacy-pools-v2-monorepo install --no-frozen-lockfile
+
+# 1) Bring up a plain local anvil (chainId 11155111), deploy the PPv2 core
+#    + swaps stack via the vendor's own E2L forge scripts, write
+#    ~/.e2e/salto/1/deployment.json:
+npx tsx scripts/run-local.ts
+
+# 2) Run the 3-role payroll (EMPLOYER deposit → private transfer → EMPLOYEE
+#    discover + withdraw → AUDITOR public-data-only verify).
+#    Writes recordings/evidence-green.jsonl (hash-chain) + payroll-run-green.log.
+cd privacy-pools-v2-monorepo/packages/evm-sdk
+npx tsx e2e/payroll.ts
 ```
 
-Expected: 3 Groth16 proofs in 2–5 min, final log lines:
+**What payroll.ts does, in order (all real, all local):**
+
+1. Registers the EMPLOYER and EMPLOYEE keystores (EIP-712 derived keys).
+2. **EMPLOYER** — `prepareDeposit` + `executeDeposit` → 10 mock-USDT into the PPv2 pool (ASp approves the label).
+3. **EMPLOYER** — `transfer(5 mUSD)` → 1-to-2 Groth16 `transact` (one note in, one note out to the employee + 5 mUSD change back).
+4. **EMPLOYEE** — `discoverNotes` + `withdraw` → 5 mock-USDT to their EOA.
+5. **AUDITOR** — reads only public chain data (ASP root, keystore registrations), confirms `rootAdvanced=true` and `publicDataOnly=true`.
+
+Expected terminal output, last 5 lines:
+
 ```
-[16] [EMPLOYEE] withdraw(5 mock-USDT -> own wallet)
+[15] [EMPLOYEE] withdraw(5 mock-USDT -> own wallet)
     withdraw mined tx=0x056b0b46… status=true
-    employee mock-USDT balance 0 -> 5000000000000000000 (delta 5000000000000000000)
-[17] [AUDITOR] verifying from public chain data only
-[18] DONE — deposit + private transfer + withdraw, all proven, all on anvil, $0 real.
+    employee mock-USDT balance 0 → 5000000000000000000 (delta 5000000000000000000)
+[16] [AUDITOR] verifying from public chain data only
+    3 Groth16 proofs · publicDataOnly=true · rootAdvanced=true
+[17] DONE — deposit + private transfer + withdraw, all proven, all on anvil, $0 real.
 ```
 
-The evidence file is written to `recordings/evidence.jsonl` (override with `SALTO_EVIDENCE`).
+Run again any time — each run mints fresh state on a fresh anvil; the evidence chain is regenerated deterministically from the deployment block.
 
 ---
 
@@ -138,21 +155,15 @@ The evidence file is written to `recordings/evidence.jsonl` (override with `SALT
 ```
 saltopay/
 ├── README.md                     ← this file
-├── Dockerfile                    ← multi-stage: alpine builder + node runtime
+├── Dockerfile                    ← multi-stage: alpine builder + node runtime (hosted-mirror ready)
 ├── deploy/
-│   ├── fly.toml                  ← 1 GB / 16 h free box, Singapore, health / v1/healthz
+│   ├── fly.toml                  ← 1 GB / 16 h Fly.io config (Singapore region)
 │   ├── fly-notes.md              ← deploy / troubleshoot
-│   └── deploy-fly.sh             ← `flyctl launch` + `fly deploy`
+│   └── deploy-fly.sh             ← `fly launch` + `fly deploy`
 ├── apps/
-│   ├── api/                      ← Fastify static API (health, evidence, walkthrough)
-│   │   ├── Dockerfile
-│   │   └── src/
-│   │       ├── server.ts         ← /healthz, /api/v1/evidence, /api/v1/walkthrough
-│   │       ├── payroll.tmp       ← (scratch, not served)
-│   │       └── saltopay.ts       ← (scratch, not served)
-│   └── demo/
-│       ├── pages/auditor.tsx     ← auditor page (reads evidence, renders audit summary)
-│       └── payroll.ts            ← (scratch, not served)
+│   └── api/                      ← Fastify static API (health, evidence, walkthrough)
+│       └── src/
+│           └── server.ts         ← /healthz, /api/v1/evidence, auditor HTML page
 ├── docs/
 │   ├── SUBMISSION_CHECKLIST.md   ← the 4 HackQuest links + traceability table
 │   ├── PRIVACY_DESIGN.md
@@ -160,26 +171,21 @@ saltopay/
 │   ├── SECURITY_REVIEW.md
 │   ├── VIDEO_SCRIPT.md           ← 130 s pitch script
 │   └── X_POST.md                 ← the tweet (ready to paste)
-├── scripts/
-│   ├── run-local.ts              ← the real entry point (anvil + deploy + evidence)
-│   ├── demo.ts                   ← (legacy scratch)
-│   ├── record-take.sh            ← (legacy)
-│   └── run-video-take.sh         ← (legacy)
 ├── recordings/
-│   ├── evidence.jsonl            ← the hash-chained proof-of-run (keep this!)
-│   └── payroll-run-*.log         ← full stdout of each run
+│   ├── evidence-green.jsonl      ← the hash-chained proof-of-run (canonical, 7 ops)
+│   └── payroll-run-green.log     ← full stdout of the canonical green run
 └── privacy-pools-v2-monorepo/    ← vendor (kept as the dependency, not the deliverable)
     ├── packages/
-    │   ├── circuits/             ← zkey/wasm for deposit, transact_1x1, transact_1x2
+    │   ├── circuits/             ← zkey/wasm/vkey for deposit, transact_1x1, transact_1x2
     │   ├── core-sdk/             ← the real JS SDK (pure TypeScript)
-    │   ├── evm-sdk/              ← viem/viem-based RPC + wallet interactors (e2e lives here)
+    │   ├── evm-sdk/              ← viem-based RPC + wallet interactors (e2e lives here)
+    │   │   └── e2e/payroll.ts    ← ★ THE DELIVERABLE: 3-role payroll cycle
     │   ├── mock-asp/             ← the mock Association Server (in-memory, EVM + Stellar)
-    │   ├── contracts/            ← the Solidity (incl. e2e deploy scripts)
-    │   └── swaps/                ← the RelaySwaps stack + MockERC20 / MockRouter mocks
+    │   └── contracts/            ← the Solidity (incl. e2e deploy scripts)
     └── ...
 ```
 
-The `apps/` and `scripts/demo.ts` files are intentionally minimal scratch — the deliverable is the **payroll cycle in `privacy-pools-v2-monorepo/packages/evm-sdk/e2e/payroll.ts`**, the scripts that bring up the chain, the evidence file, and the documentation.
+The deliverable is the **payroll cycle in `privacy-pools-v2-monorepo/packages/evm-sdk/e2e/payroll.ts`**, the deploy scripts, the evidence file, and this README.
 
 ---
 
@@ -226,10 +232,10 @@ forge script script/deploy-e2e-local/DeployE2ELocalSwaps.s.sol --sig runLocal() 
 
 ## Bug bounty / hackathon links
 
-- **Codebase**: https://github.com/damifresh/saltopay
-- **App website** (Fly.io): `https://salto-pay-demo.fly.dev` *(re-generate post-deploy; see `deploy/fly-notes.md`)*
+- **Codebase**: https://github.com/damifresh/saltopay — the repo **is** the working demo. Clone it, run `pnpm install && pnpm run run-local`, and watch 3 real Groth16 proofs land in 2–5 min. No hosted deploy required.
+- **App website / demo**: https://github.com/damifresh/saltopay (see Quick start above — 3 commands, local anvil, $0). A hosted mirror is planned once a free-tier host with a valid trial is available; the repo + Dockerfile + `deploy/fly.toml` are ready for a one-line `fly deploy`.
 - **X post**: `@damifresh` — see `docs/X_POST.md` for the exact copy
-- **Video pitch (≤ 3 min)**: `docs/VIDEO_SCRIPT.md` — 130 s script
+- **Video pitch (≤ 3 min)**: `docs/VIDEO_SCRIPT.md` — 130 s script; record a screen-capture of the `e2e/payroll.ts` run and the auditor page.
 
 ---
 

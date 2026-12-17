@@ -15,12 +15,14 @@
  * Output: $HOME/.e2e/salto/1/deployment.json
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { execFileSync, spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEPLOYER_ADDR = "0x0D4C8D61cef425D7Dcec0c11B548E1b7e457213d"; // from DEPLOYER_PK (secp256k1)
 
 const HOME = process.env.HOME || "/tmp";
-const SALTOPAY = "/Users/apple/Desktop/forge 4/workspace/saltopay";
+const SALTOPAY = resolve(__dirname, "..");
 const OUT = join(HOME, ".e2e/salto/1/deployment.json");
 const RPC = "http://127.0.0.1:8545";
 const CHAIN_ID = 11155111;
@@ -110,8 +112,8 @@ function forge(script: string, sig: string, scriptDir: string, extraEnv: Record<
         env: { ...process.env, PRIVATE_KEY: DEPLOYER_PK, ...extraEnv },
         stdio: ["ignore", "pipe", "pipe"],
     }) as string;
-    if (!out.includes("Summary")) {
-        throw new Error("forge did not print a Summary for " + script + " --sig " + sig + " -- output tail: " + out.slice(-3500));
+    if (!out.includes("ONCHAIN EXECUTION COMPLETE & SUCCESSFUL") && !out.includes("Summary")) {
+        throw new Error("forge did not report success for " + script + " --sig " + sig + " -- output tail: " + out.slice(-3500));
     }
     return out;
 }
