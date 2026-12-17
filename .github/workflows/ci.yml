@@ -33,11 +33,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - name: Build
-        run: pnpm run build
+      # The contracts package uses forge (Foundry) for its build, which is
+      # not needed for the TypeScript SDK build. Exclude it from build/
+      # typecheck/lint so CI doesn't require the foundry toolchain.
+      - name: Build (TS packages)
+        run: pnpm run build --filter '!@privacy-pools-v2/contracts'
 
-      - name: Typecheck
-        run: pnpm run typecheck
+      - name: Typecheck (TS packages)
+        run: pnpm run typecheck --filter '!@privacy-pools-v2/contracts'
 
-      - name: Lint
-        run: pnpm run lint
+      - name: Lint (TS packages)
+        run: pnpm run lint --filter '!@privacy-pools-v2/contracts'
