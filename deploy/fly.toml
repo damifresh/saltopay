@@ -1,0 +1,31 @@
+# Fly.io app config for the SaltoPay demo.
+# One free box (1GB / 16h allowance) runs the whole demo on :8080.
+
+app = "salto-pay"
+primary_region = "sin"   # Singapore (close to BNB Chain, low latency to the fork)
+
+[build]
+  dockerfile = "Dockerfile"
+  build-target = "runner"
+
+[http_service]
+  internal_port = 8080
+  stop_world_wants_draining = true
+  max_connections = 1000
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 1000
+    hard_limit = 1500
+
+# Free box. No volumes (demo is stateless; evidence lives in the repo/recordings/).
+[machines]
+  memory = "1gb"
+
+[checks]
+  [checks.demo]
+    type = "http"
+    port = 8080
+    path = "/healthz"
+    interval = "15s"
+    timeout = "5s"

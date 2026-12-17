@@ -1,0 +1,5 @@
+# SaltoPay: real Groth16 circuit artifacts committed as regular blobs (no LFS).
+# Largest single file ~18.7 MB, under the 100 MB GitHub cap, so a plain clone
+# is runnable with no `git lfs pull` step. Unused transact shapes stay excluded
+# via .gitignore.
+text=auto

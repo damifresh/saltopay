@@ -1,0 +1,79 @@
+# Node / build artifacts.
+# Build output we do NOT want in git:
+#   - dist/  (tsc output)
+#   - .next/ (next)
+#   - circuits build for shapes the payroll doesn't use (1x3..1x5, 2x*, 3x*,
+#     5x*, ragequit) — big .zkey/.r1cs/.sym we don't need.
+# The three shapes the payroll DOES need (deposit, transact_1x1, transact_1x2)
+# must be trackable, so we do NOT blanket-ignore build/. Instead we ignore the
+# specific unused circuit build dirs. Everything else under build/ we ignore by
+# extension (no zkey/r1cs/sym outside the three needed dirs should sneak in).
+node_modules/
+dist/
+.next/
+pnpm-lock.bak
+*.log
+
+# Unused circuit build dirs (keep repo light; the 3 used ones stay tracked via LFS)
+privacy-pools-v2-monorepo/packages/circuits/build/transact_1x3/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_1x4/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_1x5/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_2x1/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_2x2/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_2x3/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_2x4/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_2x5/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_3x1/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_3x2/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_3x3/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_3x4/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_3x5/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_4x1/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_4x2/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_4x3/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_4x4/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_4x5/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_5x1/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_5x2/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_5x3/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_5x4/
+privacy-pools-v2-monorepo/packages/circuits/build/transact_5x5/
+privacy-pools-v2-monorepo/packages/circuits/build/ragequit/
+
+# Local toolchain that ARTEX installs into .local/ (do NOT ship a Node install)
+.local/
+tools/
+/private/var/folders/
+
+# Secrets — never commit
+.env
+.env.*
+*.key
+!*.pub
+artex-token.txt
+RENDER_API_KEY
+
+# Evidence & recordings (large / local) but keep the evidence manifest small
+recordings/*.mp4
+recordings/ledger-trace.jsonl
+deploy/evidence-detail/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# SQLite / local DBs
+*.sqlite
+*.db
+
+# Stripped nested git from the vendored monorepo (kept for safety, not shipped)
+*.git.stripped-*/
+
+# ARTEX pre-green snapshot evidence (the canonical green run is recordings/evidence-green.jsonl, tracked in LFS)
+recordings/evidence-*.bak.jsonl

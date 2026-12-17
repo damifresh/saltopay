@@ -1,0 +1,23 @@
+# SaltoPay's vendored copy of privacy-pools-v2-monorepo.
+#
+# The upstream monorepo ships its own .gitattributes that declares LFS for the
+# three circuit build shapes (zkey / wasm / r1cs / sym / groth16_verifier.sol).
+# In this flat, single-repo submission we do NOT use Git-LFS — the three
+# runtime circuit artifacts the payroll proves with (deposit, transact_1x1,
+# transact_1x2) are committed directly as regular blobs. Largest single file is
+# ~18.7 MB (transact_1x2 zkey), well under GitHub's 100 MB per-file cap, so a
+# plain `git clone` is fully runnable with no `git lfs pull`.
+#
+# We therefore override the vendor LFS rules with identity filters so the
+# circuit files are stored as plain content. Unused transact shapes (1x3..5x5,
+# ragequit) stay excluded from the tree via the root .gitignore.
+
+# Disable the vendor LFS filter for any file under this monorepo:
+* -filter=lfs -method=lfs
+
+# Sanity: circuit artifacts as plain text/binary, never LFS:
+packages/circuits/build/** -filter=lfs -method=lfs
+**/*.zkey -filter=lfs -method=lfs binary
+**/*.wasm -filter=lfs -method=lfs binary
+**/*.r1cs -filter=lfs -method=lfs binary
+**/*.sym  -filter=lfs -method=lfs binary
