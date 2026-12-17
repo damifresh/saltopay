@@ -13,6 +13,7 @@ dist/
 .next/
 pnpm-lock.bak
 *.log
+!recordings/payroll-run-green.log
 
 # Unused circuit build dirs (keep repo light; the 3 used ones stay tracked via LFS)
 privacy-pools-v2-monorepo/packages/circuits/build/transact_1x3/

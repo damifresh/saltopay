@@ -1,0 +1,80 @@
+
+=== SaltoPay payroll run — 2026-12-17T08:22:42.858Z ===
+[0] anvil @ http://127.0.0.1:8545 · chain 11155111
+    pool 0x90DF615868aB371c8E6A8e8bDC016278B09aB2B5
+    entrypoint 0x852D23dcC29dE83240527B5939722824aEe0FC70
+    mockErc20 0xaAb1100220011D2880815A01f10957F32F53eD98
+    accessRouter 0x39af45e5bDA22a5B32B969fF5731850F7E367dEF
+(node:33573) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[1] mock ASP listening at http://127.0.0.1:52743
+[2] employer 0xEf7538aC54bbE47C9ED6E29aA9853e77ADaC44f3
+    employee 0x66a6024B081B275f0A8e317Be96C712F7dd4FD30
+[3] sessions built— circuitArtifactsDir=/Users/apple/Desktop/forge 4/workspace/saltopay/privacy-pools-v2-monorepo/packages/circuits/build
+[4] registerKeystore(employer) at block 66
+[5] registerKeystore(employee)
+[6] AUDITOR baseline
+    ASP root 3594634360067984733040137665017638879459952371298770074266716789173030533057
+    employer viewingKey 0xd16c132dd03892bc…
+    employee viewingKey 0x913fbcd9c0344573…
+  · evidence[init] 2176cfd10f6c72ca…
+[7] MINTING 20 mock-USDT to employer (demo funding — MockERC20.mint is unrestricted)
+[8] [EMPLOYER] prepareDeposit(10 mock-USDT)
+    approval tx needed: true · label 0x2b4c7e65b6fd5c24…
+  · evidence[deposit-prepared] eb654ceed2d91dde…
+[9] [EMPLOYER] executeDeposit
+    deposit mined tx=0xf07c5fe4d403b6ad5a2a0ade642d8553c13a2917d28e5709324137b0f319681e status=true
+  · evidence[deposit] 1813d975f3ce5803…
+[10] ASP approves label 0x2b4c7e65… (POSTMAN role, deployer key)
+    ASP root 3594634360067984733040137665017638879459952371298770074266716789173030533057 -> 14595089132324342005499778694487765383093798115688580171243392568649338211419 (advanced)
+  · evidence[deposit-approved] 53a57930f3104ae3…
+[11] deposit note ACTIVE — commitment 0x2fe4c0d70ec4a446…
+[12] [PAYROLL] private transfer(5 mock-USDT -> employee)
+[14] [EMPLOYEE] discoverNotes (own viewing key)
+[15] employee sees an ACTIVE note with value 5000000000000000000 — commitment 0x083b64084fa3e999…
+  · evidence[discover-received] 94794b426d4cbc43…
+[16] [EMPLOYEE] withdraw(5 mock-USDT -> own wallet)
+    withdraw mined tx=0x056b0b4607a7b1618099c2e6ee943c6d3f1e7f9af53c81d91020187e9777e038 status=true
+    employee mock-USDT balance 0 -> 5000000000000000000 (delta 5000000000000000000)
+  · evidence[withdraw] abc49042a9efd79c…
+[17] [AUDITOR] verifying from public chain data only
+  · evidence[audit] 1775937013d789fe…
+
+=== AUDIT SUMMARY ===
+{
+  "aspRootProgression": [
+    "3594634360067984733040137665017638879459952371298770074266716789173030533057",
+    "3594634360067984733040137665017638879459952371298770074266716789173030533057",
+    "14595089132324342005499778694487765383093798115688580171243392568649338211419",
+    "14595089132324342005499778694487765383093798115688580171243392568649338211419"
+  ],
+  "rootAdvanced": true,
+  "keystorePublicRegistration": {
+    "employer": {
+      "viewingKey": "0xd16c132dd03892bc9f5177cbb4b4234c715c4d3d6be6d9709c7247a04b9d875d",
+      "isReal": true
+    },
+    "employee": {
+      "viewingKey": "0x913fbcd9c0344573b7b61b9c3ce05e2be1cc7b3fbb8728ad7ea1f93a39e25179",
+      "isReal": true
+    }
+  },
+  "finalBalances": {
+    "employer": "10000000000000000000",
+    "employee": "5000000000000000000",
+    "totalAccounted": "15000000000000000000"
+  },
+  "proofCount": 3,
+  "proofTypes": [
+    "deposit (Groth16)",
+    "transfer (Groth16)",
+    "withdraw (Groth16)"
+  ],
+  "privacyProperty": "On-chain, each op revealed only: (a) the input note's nullifier (dedup), (b) the new note's commitment, (c) the ASP root. Payer / payee / amount / balance-at-rest / recipient's EOA are all off-chain, encrypted to the recipient's viewing key.",
+  "publicDataOnly": true
+}
+
+[18] DONE — deposit + private transfer + withdraw, all proven, all on anvil, $0 real.
+    evidence file: /Users/apple/Desktop/forge 4/workspace/saltopay/recordings/evidence.jsonl
+
+RESULT: ok= true
