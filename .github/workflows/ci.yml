@@ -37,12 +37,8 @@ jobs:
 
       # --no-frozen-lockfile: pnpm v9 defaults to frozen in CI; the vendored
       # lockfile has an overrides mismatch.
-      # --ignore-scripts: avoids pnpm trying to git-fetch the safe-smart-account
-      # git dep (pinned to a raw SHA that --depth 1 cannot resolve). The TS
-      # packages don't import anything from that package; only forge test
-      # would need it, and we don't run forge tests in CI.
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile --ignore-scripts
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build
         run: pnpm run build
