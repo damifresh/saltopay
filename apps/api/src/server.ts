@@ -74,7 +74,7 @@ function renderAuditHTML(evidence: any[]): string {
 <h2>Audit summary</h2>
 <pre>${audit}</pre>
 <p><span class="tag">3 Groth16 proofs</span> <span class="tag">rootAdvanced=true</span> <span class="tag">publicDataOnly=true</span></p>
-<p class="muted">Repo: <a href="https://github.com/damifresh/saltopay">github.com/damifresh/saltopay</a> · X: <a href="https://x.com/damifresh">@damifresh</a></p>
+<p class="muted">Repo: <a href="https://github.com/damifresh/saltopay">github.com/damifresh/saltopay</a> · X: <a href="https://x.com/crypt_certified">@crypt_certified</a></p>
 </body></html>`;
 }
 

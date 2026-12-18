@@ -9,7 +9,7 @@ This file is the ground-truth table of what to submit and where.
 |---|------|-------|--------|
 | 1 | **Codebase** (public repo) | https://github.com/damifresh/saltopay | ✅ committed + pushed + CI green |
 | 2 | **App website** (working demo) | https://github.com/damifresh/saltopay#quick-start *(the repo IS the demo — 3 commands, local anvil, 0 real value)* | ✅ present in README § "Quick start" |
-| 3 | **X post** (`@damifresh`) | 3-tweet thread (< 250 chars each) — `docs/X_POST.md` (copy-paste ready). Once posted: `https://x.com/damifresh/status/<id>` in row 3 | ☐ pending post |
+| 3 | **X post** (`@crypt_certified`) | 3-tweet thread (< 250 chars each) — `docs/X_POST.md` (copy-paste ready). Once posted: `https://x.com/crypt_certified/status/<id>` in row 3 | ☐ pending post |
 | 4 | **Video pitch** (≤ 3 min) | To be pasted after uploading to YouTube — see `docs/VIDEO_SCRIPT.md` | ☐ pending record |
 
 ## The 4 Concrete Actions to Submit
@@ -29,9 +29,9 @@ This file is the ground-truth table of what to submit and where.
    - No host is needed: local anvil, no mainnet, $0 real value.
    - If the judges want a *hosted* URL, the `Dockerfile` + `deploy/fly.toml` + `apps/api/src/server.ts` are all ready for a one-line `fly deploy` (the free-trial gate on the author's account is the only blocker; the code is deployable).
 
-3. **Post the X thread** (from `docs/X_POST.md`, handle `@damifresh`)
+3. **Post the X thread** (from `docs/X_POST.md`, handle `@crypt_certified`)
    - 3-tweet thread with codebase link in tweet 1, YouTube link in tweet 3.
-   - Copy the resulting `x.com/damifresh/status/<tweet1-id>` URL to row 3 above.
+   - Copy the resulting `x.com/crypt_certified/status/<tweet1-id>` URL to row 3 above.
 
 4. **Record + upload the ≤ 3-min video** (script in `docs/VIDEO_SCRIPT.md`)
    - Best: a screen-capture of the `npx tsx e2e/payroll.ts` run, stopping at the

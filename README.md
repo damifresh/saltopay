@@ -234,7 +234,7 @@ forge script script/deploy-e2e-local/DeployE2ELocalSwaps.s.sol --sig runLocal() 
 
 - **Codebase**: https://github.com/damifresh/saltopay — the repo **is** the working demo. Clone it, run `pnpm install && pnpm run run-local`, and watch 3 real Groth16 proofs land in 2–5 min. No hosted deploy required.
 - **App website / demo**: https://github.com/damifresh/saltopay (see Quick start above — 3 commands, local anvil, $0). A hosted mirror is planned once a free-tier host with a valid trial is available; the repo + Dockerfile + `deploy/fly.toml` are ready for a one-line `fly deploy`.
-- **X post**: `@damifresh` — 3-tweet thread (each < 250 chars) in `docs/X_POST.md`, copy-paste ready. Status URL: `https://x.com/damifresh/status/<id>` *(fill in after posting)*
+- **X post**: `@crypt_certified` — 3-tweet thread (each < 250 chars) in `docs/X_POST.md`, copy-paste ready. Status URL: `https://x.com/crypt_certified/status/<id>` *(fill in after posting)*
 - **Video pitch (≤ 3 min)**: `docs/VIDEO_SCRIPT.md` — 130 s script; record a screen-capture of the `e2e/payroll.ts` run and the auditor page.
 
 ---

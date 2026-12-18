@@ -1,6 +1,6 @@
 # X Post Thread — SaltoPay
 
-**Handle**: `@damifresh`
+**Handle**: `@crypt_certified`
 **Format**: 3-tweet thread, each tweet under 250 chars.
 **Post time**: After the repo is public and the video is live.
 
@@ -58,8 +58,8 @@ Video: <YouTube URL once uploaded>
 1. Paste Tweet 1 as the first post of the thread.
 2. "Reply" to post Tweet 2, then "Reply" to post Tweet 3 (use the thread feature on X).
 3. Replace `<YouTube URL once uploaded>` in Tweet 3 with the real `https://youtu.be/<id>` once the video is live on YouTube (unlisted is fine).
-4. Post from `@damifresh`.
-5. Copy the resulting status URL of **Tweet 1** (e.g. `https://x.com/damifresh/status/1234…`) and fill it into:
+4. Post from `@crypt_certified`.
+5. Copy the resulting status URL of **Tweet 1** (e.g. `https://x.com/crypt_certified/status/1234…`) and fill it into:
    - `docs/SUBMISSION_CHECKLIST.md` → row 3
    - `README.md` → "X post" line
 6. Use that same URL as the **X post** link in the HackQuest submission form.
