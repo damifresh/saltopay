@@ -18,7 +18,7 @@ Entry for the [BNB Chain Privacy Hackathon — Privacy Pools v2 track](https://w
 | **Proofs** | 3× Groth16 (deposit, transact_1x2, withdraw) — all real, all mined |
 | **Roles** | EMPLOYER (deposits + transfers), EMPLOYEE (discovers + withdraws), AUDITOR (public-data-only) |
 | **Real value at stake** | $0 (mock 18-dec "USDT" on local anvil) |
-| **Reproduce** | `pnpm install && pnpm run run-local && PRIVATE_KEY=<deployer> pnpm exec tsx e2e/payroll.ts` |
+| **Reproduce** | `git clone && pnpm --dir privacy-pools-v2-monorepo install --no-frozen-lockfile && npx tsx scripts/run-local.ts && cd privacy-pools-v2-monorepo/packages/evm-sdk && npx tsx e2e/payroll.ts` |
 
 ---
 
@@ -234,7 +234,7 @@ forge script script/deploy-e2e-local/DeployE2ELocalSwaps.s.sol --sig runLocal() 
 
 - **Codebase**: https://github.com/damifresh/saltopay — the repo **is** the working demo. Clone it, run `pnpm install && pnpm run run-local`, and watch 3 real Groth16 proofs land in 2–5 min. No hosted deploy required.
 - **App website / demo**: https://github.com/damifresh/saltopay (see Quick start above — 3 commands, local anvil, $0). A hosted mirror is planned once a free-tier host with a valid trial is available; the repo + Dockerfile + `deploy/fly.toml` are ready for a one-line `fly deploy`.
-- **X post**: `@damifresh` — see `docs/X_POST.md` for the exact copy
+- **X post**: `@damifresh` — 3-tweet thread (each < 250 chars) in `docs/X_POST.md`, copy-paste ready. Status URL: `https://x.com/damifresh/status/<id>` *(fill in after posting)*
 - **Video pitch (≤ 3 min)**: `docs/VIDEO_SCRIPT.md` — 130 s script; record a screen-capture of the `e2e/payroll.ts` run and the auditor page.
 
 ---

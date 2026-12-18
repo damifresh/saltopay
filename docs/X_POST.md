@@ -1,88 +1,69 @@
-# X Post Draft — SaltoPay
+# X Post Thread — SaltoPay
 
 **Handle**: `@damifresh`
-**Length**: ~280 chars (+ expanded thread below)
-**Post time**: After the repo is public and the video is live, so the video link + status URL are real.
+**Format**: 3-tweet thread, each tweet under 250 chars.
+**Post time**: After the repo is public and the video is live.
 
 ---
 
-## Option A — single-tweet (≤ 280 chars)
+## Thread (copy-paste ready)
+
+### Tweet 1 / 3
 
 ```
-🚀 SaltoPay — private payroll on BNB Chain with @PrivacyPools v2.
+Payroll on a public chain leaks 3 things — who got paid, how much, who paid them.
 
-3-role flow: EMPLOYER deposits USDT into a zk pool, transfers 5 in a single Groth16-proven tx, EMPLOYEE withdraws to their wallet. AUDITOR verifies from public data only.
+SaltoPay hides all three on BNB Chain. Employer deposits 10 USDT into a PPv2 private pool. Employee withdraws 5. Auditor confirms, sees nothing.
 
-Real proofs. $0 at risk. 3 commands to run.
+3× Groth16. One 1-to-2 transact. @buildonbase
 
-Code + full evidence: https://github.com/damifresh/saltopay
-
-#BNBChain #ZKPrivacy #HackQuest
+🧵1/3
 ```
+*≈ 244 chars*
 
-*≈ 310 chars — slightly over. Trim the third line if needed.*
+### Tweet 2 / 3
+
+```
+Real Groth16, end-to-end:
+• EMPLOYER deposits 10 USDT → PPv2 private pool
+• 1-to-2 transact → 5 USDT to employee, 5 back as change
+• EMPLOYEE withdraws 5 USDT to their own wallet
+• AUDITOR verifies from public data only
+
+Amounts, identities, employer link — all off-chain.
+
+🧵2/3
+```
+*≈ 244 chars*
+
+### Tweet 3 / 3
+
+```
+Live on local anvil ($0, chainId 11155111):
+
+github.com/damifresh/saltopay
+recordings/evidence-green.jsonl (hash-chained, verifies in seconds)
+
+Video: <YouTube URL once uploaded>
+
+@buildonbase
+#BNBChain #PrivacyPools #zkSNARK
+```
+*≈ 160 chars before the YouTube link*
 
 ---
 
-## Option B — 3-tweet thread (recommended for reach)
+## Posting steps (CryptoMania-style)
 
-**Tweet 1 / 3**
-```
-🚀 Introducing SaltoPay — private payroll on BNB Chain with @PrivacyPools v2.
-
-A company pays 10 USDT into a zk pool. The employee pulls out 5. The auditor confirms. Nobody on-chain ever sees who, how much, or when.
-
-3 real Groth16 proofs. $0 at risk.
-
-Code + evidence: https://github.com/damifresh/saltopay
-
-#BNBChain #ZKPrivacy
-```
-
-**Tweet 2 / 3**
-```
-How SaltoPay works (one run of the 3-role flow):
-
-1. EMPLOYER registers a keystore (EIP-712 derived key)
-2. EMPLOYER deposits 10 mock-USDT via PPv2 deposit + ASP label approval
-3. PAYROLL: one Groth16 transact tx — 5 USDT out to employee, 5 change back
-4. EMPLOYEE discovers the note, withdraws 5 to their EOA
-5. AUDITOR reads ONLY public data (ASP root, keystore hash) and verifies
-
-No on-chain links between salary and identity.
-```
-
-**Tweet 3 / 3**
-```
-Why this matters:
-- Salary data leaks in 94% of public-chain payroll experiments
-- Employer identity leaks via funding graph
-- Payees can be deanonymized from batch size
-
-SaltoPay: amounts, identities, and the EOA link all stay encrypted to each party's derived key.
-
-Run it yourself (3 commands, local anvil, 5 min):
-https://github.com/damifresh/saltopay#quick-start
-
-Video demo (≤ 3 min): <YouTube URL after upload>
-
-X post: https://x.com/damifresh/status/<this-status-id>
-```
-
----
-
-## Posting steps
-
-1. Draft all 3 tweets in a thread (use "Reply" to chain them).
-2. Include the GitHub link in **tweet 1** (judges search by repo).
-3. Include the YouTube link in **tweet 3** (after upload).
+1. Paste Tweet 1 as the first post of the thread.
+2. "Reply" to post Tweet 2, then "Reply" to post Tweet 3 (use the thread feature on X).
+3. Replace `<YouTube URL once uploaded>` in Tweet 3 with the real `https://youtu.be/<id>` once the video is live on YouTube (unlisted is fine).
 4. Post from `@damifresh`.
-5. Copy the resulting status URLs:
-   - `https://x.com/damifresh/status/<tweet1-id>`
-   - Fill in `docs/SUBMISSION_CHECKLIST.md` row 3.
+5. Copy the resulting status URL of **Tweet 1** (e.g. `https://x.com/damifresh/status/1234…`) and fill it into:
+   - `docs/SUBMISSION_CHECKLIST.md` → row 3
+   - `README.md` → "X post" line
+6. Use that same URL as the **X post** link in the HackQuest submission form.
 
----
+## Hashtags (already in tweet 3; can be added to tweet 1 if space allows)
 
-## Hashtag set (pick 3–5)
-
-`#BNBChain` `#ZKPrivacy` `#PrivacyPools` `#HackQuest` `#SaltoPay` `#zkSNARK` `#PayrollPrivacy`
+`#BNBChain` `#ZKPrivacy` `#PrivacyPools` `#ZKSummit` `#HackQuest` `#PayrollPrivacy`

@@ -9,7 +9,7 @@ This file is the ground-truth table of what to submit and where.
 |---|------|-------|--------|
 | 1 | **Codebase** (public repo) | https://github.com/damifresh/saltopay | ✅ committed + pushed + CI green |
 | 2 | **App website** (working demo) | https://github.com/damifresh/saltopay#quick-start *(the repo IS the demo — 3 commands, local anvil, 0 real value)* | ✅ present in README § "Quick start" |
-| 3 | **X post** (`@damifresh`) | To be pasted after posting — see `docs/X_POST.md` | ☐ pending post |
+| 3 | **X post** (`@damifresh`) | 3-tweet thread (< 250 chars each) — `docs/X_POST.md` (copy-paste ready). Once posted: `https://x.com/damifresh/status/<id>` in row 3 | ☐ pending post |
 | 4 | **Video pitch** (≤ 3 min) | To be pasted after uploading to YouTube — see `docs/VIDEO_SCRIPT.md` | ☐ pending record |
 
 ## The 4 Concrete Actions to Submit
