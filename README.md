@@ -22,6 +22,17 @@ Entry for the [BNB Chain Privacy Hackathon — Privacy Pools v2 track](https://w
 
 ---
 
+## Visual overview
+
+| | |
+|---|---|
+| ![SaltoPay overview](docs/images/SaltoPay_01_Overview.png) | ![Fresh local run results](docs/images/SaltoPay_02_FreshRun.png) |
+| ![Privacy model](docs/images/SaltoPay_03_Privacy.png) | ![Reproduce locally](docs/images/SaltoPay_04_Reproduce.png) |
+
+_Images are 1280×720 and show the verified local run described below (mock USDT, $0 real value)._
+
+---
+
 ## What it does
 
 An employer mints 10 mock-USDT, deposits it into a PPv2 private pool, transfers 5 mock-USDT to an employee in a single Groth16-proven transaction (1-to-2 transact: one note in, one note out to the recipient + change back to the employer), and the employee withdraws 5 mock-USDT to their wallet. The auditor watches only public chain data (ASP root progression + keystore registrations) and verifies consistency without ever learning amounts, identities, or the recipient's EOA.
