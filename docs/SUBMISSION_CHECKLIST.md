@@ -9,8 +9,8 @@ This file is the ground-truth table of what to submit and where.
 |---|------|-------|--------|
 | 1 | **Codebase** (public repo) | https://github.com/damifresh/saltopay | ✅ committed + pushed + CI green |
 | 2 | **App website** (working demo) | https://github.com/damifresh/saltopay#quick-start *(the repo IS the demo — 3 commands, local anvil, 0 real value)* | ✅ present in README § "Quick start" |
-| 3 | **X post** (`@crypt_certified`) | 3-tweet thread (< 250 chars each) — `docs/X_POST.md` (copy-paste ready). Once posted: `https://x.com/crypt_certified/status/<id>` in row 3 | ☐ pending post |
-| 4 | **Video pitch** (≤ 3 min) | To be pasted after uploading to YouTube — see `docs/VIDEO_SCRIPT.md` | ☐ pending record |
+| 3 | **X post** (`@crypt_certified`) | https://x.com/crypt_certified/status/2133843688597954999 (3-tweet thread) | ✅ posted |
+| 4 | **Video pitch** (≤ 3 min) | https://www.youtube.com/watch?v=WptgGE4iZEQ | ✅ uploaded |
 
 ## The 4 Concrete Actions to Submit
 
@@ -37,7 +37,7 @@ This file is the ground-truth table of what to submit and where.
    - Best: a screen-capture of the `npx tsx e2e/payroll.ts` run, stopping at the
      `[18] DONE — deposit + private transfer + withdraw` line, then a ~15 s auditor-page view.
    - Upload to YouTube (private → unlisted at submit time).
-   - Copy the `youtu.be/<id>` URL to row 4 above.
+   - The `youtu.be` URL is live: https://www.youtube.com/watch?v=WptgGE4iZEQ (row 4 already filled in).
 
 ## Traceability
 

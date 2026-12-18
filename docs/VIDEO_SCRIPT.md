@@ -86,7 +86,7 @@ $ npx tsx e2e/payroll.ts
 **End card** (5 s):
 ```
 github.com/damifresh/saltopay
-@crypt_certified  ·  <YouTube link>
+@crypt_certified  ·  https://www.youtube.com/watch?v=WptgGE4iZEQ
 #BNBChain  #ZKPrivacy  #HackQuest
 ```
 
@@ -115,5 +115,5 @@ github.com/damifresh/saltopay
 - 20 min: cut + add title cards
 - Upload to YouTube (unlisted)
 - Paste the YouTube URL into `docs/SUBMISSION_CHECKLIST.md` row 4
-- Paste `x.com/crypt_certified/status/<id>` into row 3 after posting
+- Paste `x.com/crypt_certified/status/2133843688597954999` into row 3 of `docs/SUBMISSION_CHECKLIST.md` (already filled in)
 - Submit on HackQuest

@@ -44,7 +44,7 @@ Live on local anvil ($0, chainId 11155111):
 github.com/damifresh/saltopay
 recordings/evidence-green.jsonl (hash-chained, verifies in seconds)
 
-Video: <YouTube URL once uploaded>
+Video: https://www.youtube.com/watch?v=WptgGE4iZEQ
 
 @buildonbase
 #BNBChain #PrivacyPools #zkSNARK
@@ -57,7 +57,7 @@ Video: <YouTube URL once uploaded>
 
 1. Paste Tweet 1 as the first post of the thread.
 2. "Reply" to post Tweet 2, then "Reply" to post Tweet 3 (use the thread feature on X).
-3. Replace `<YouTube URL once uploaded>` in Tweet 3 with the real `https://youtu.be/<id>` once the video is live on YouTube (unlisted is fine).
+3. The ticket 3 video line already carries the real YouTube link (https://www.youtube.com/watch?v=WptgGE4iZEQ).
 4. Post from `@crypt_certified`.
 5. Copy the resulting status URL of **Tweet 1** (e.g. `https://x.com/crypt_certified/status/1234…`) and fill it into:
    - `docs/SUBMISSION_CHECKLIST.md` → row 3
